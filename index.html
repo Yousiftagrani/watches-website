@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHRONO LUXE — Premium Watches</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#f5f0eb',
+        navy: '#1c1c2e',
+        gold: '#c8a97e',
+        goldLight: '#e8d5b5',
+        goldDark: '#a6874e',
+        warmGray: '#6b6b7b',
+        cardBg: '#ffffff',
+        borderClr: '#e8e2da',
+        sectionDark: '#232338',
+      }
+    }
+  }
+}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#f5f0eb;color:#1c1c2e;overflow-x:hidden}
+.font-display{font-family:'Playfair Display',serif}
+.page{display:none}.page.active{display:block}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#f5f0eb}::-webkit-scrollbar-thumb{background:#c8a97e;border-radius:10px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse-gold{0%,100%{box-shadow:0 0 0 0 rgba(200,169,126,0.4)}50%{box-shadow:0 0 0 15px rgba(200,169,126,0)}}
+.anim-fadeUp{animation:fadeUp .8s ease forwards}.anim-fadeIn{animation:fadeIn .6s ease forwards}
+.anim-slideRight{animation:slideRight .8s ease forwards}.anim-slideLeft{animation:slideLeft .8s ease forwards}
+.anim-scaleIn{animation:scaleIn .6s ease forwards}.anim-float{animation:float 3s ease-in-out infinite}
+.anim-pulse-gold{animation:pulse-gold 2s infinite}
+.delay-100{animation-delay:.1s;opacity:0}.delay-200{animation-delay:.2s;opacity:0}
+.delay-300{animation-delay:.3s;opacity:0}.delay-400{animation-delay:.4s;opacity:0}
+.delay-500{animation-delay:.5s;opacity:0}.delay-600{animation-delay:.6s;opacity:0}
+.delay-700{animation-delay:.7s;opacity:0}.delay-800{animation-delay:.8s;opacity:0}
+.gold-shimmer{background:linear-gradient(90deg,#c8a97e 0%,#e8d5b5 25%,#c8a97e 50%,#e8d5b5 75%,#c8a97e 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
+.watch-card{transition:all .4s cubic-bezier(.25,.46,.45,.94)}.watch-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(28,28,46,.15)}.watch-card:hover .watch-img{transform:scale(1.08)}.watch-card .watch-img{transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.btn-gold{background:linear-gradient(135deg,#c8a97e,#a6874e);color:#fff;border:none;cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden}.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(200,169,126,.4)}.btn-gold::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s ease}.btn-gold:hover::after{left:100%}
+.btn-outline-gold{border:2px solid #c8a97e;color:#c8a97e;background:transparent;cursor:pointer;transition:all .3s ease}.btn-outline-gold:hover{background:#c8a97e;color:#fff;transform:translateY(-2px)}
+.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#c8a97e;transition:width .3s ease}.nav-link:hover::after,.nav-link.active-link::after{width:100%}
+.cat-card{transition:all .4s ease;overflow:hidden}.cat-card:hover{transform:scale(1.03)}.cat-card:hover .cat-overlay{background:rgba(28,28,46,.5)}.cat-card:hover .cat-text{transform:translateY(-5px)}.cat-overlay{transition:all .4s ease}.cat-text{transition:transform .4s ease}
+.toast{position:fixed;bottom:30px;right:30px;z-index:9999;padding:16px 28px;border-radius:12px;color:#fff;font-weight:500;transform:translateX(120%);transition:transform .4s ease;box-shadow:0 10px 40px rgba(0,0,0,.2)}.toast.show{transform:translateX(0)}.toast-success{background:linear-gradient(135deg,#2d8a4e,#1a6b35)}.toast-info{background:linear-gradient(135deg,#c8a97e,#a6874e)}
+.modal-overlay{position:fixed;inset:0;background:rgba(28,28,46,.6);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}.modal-overlay.show{display:flex}
+.marquee-track{display:flex;gap:60px;animation:marquee 25s linear infinite}@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.star{color:#c8a97e}
+.whatsapp-float{position:fixed;bottom:30px;left:30px;z-index:999;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 20px rgba(37,211,102,.4);transition:all .3s ease}.whatsapp-float:hover{transform:scale(1.1) rotate(10deg);box-shadow:0 8px 30px rgba(37,211,102,.6)}
+.mobile-menu{position:fixed;top:0;right:-100%;width:80%;max-width:360px;height:100vh;background:#fff;z-index:2000;transition:right .4s cubic-bezier(.25,.46,.45,.94);box-shadow:-10px 0 40px rgba(0,0,0,.1)}.mobile-menu.open{right:0}.mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1999;display:none}.mobile-overlay.show{display:block}
+.qty-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #e8e2da;background:#f5f0eb;cursor:pointer;transition:all .2s}.qty-btn:hover{background:#c8a97e;color:#fff;border-color:#c8a97e}
+.filter-chip{padding:8px 20px;border-radius:50px;border:1px solid #e8e2da;cursor:pointer;transition:all .3s;font-size:14px}.filter-chip:hover,.filter-chip.active{background:#c8a97e;color:#fff;border-color:#c8a97e}
+.testi-card{transition:all .3s ease}.testi-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(28,28,46,.1)}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background:rgba(245,240,235,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(200,169,126,0.2);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="#" onclick="showPage('home')" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-clock text-white text-sm"></i></div>
+        <div><span class="font-display text-xl font-bold tracking-wide" style="color:#1c1c2e;">CHRONO</span><span class="font-display text-xl font-light tracking-wide" style="color:#c8a97e;"> LUXE</span></div>
+      </a>
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#" onclick="showPage('home')" class="nav-link active-link text-sm font-medium tracking-wide uppercase" style="color:#1c1c2e;" data-page="home">Home</a>
+        <a href="#" onclick="showPage('shop')" class="nav-link text-sm font-medium tracking-wide uppercase" style="color:#6b6b7b;" data-page="shop">Shop</a>
+        <a href="#" onclick="showPage('men')" class="nav-link text-sm font-medium tracking-wide uppercase" style="color:#6b6b7b;" data-page="men">Men</a>
+        <a href="#" onclick="showPage('women')" class="nav-link text-sm font-medium tracking-wide uppercase" style="color:#6b6b7b;" data-page="women">Women</a>
+        <a href="#" onclick="showPage('about')" class="nav-link text-sm font-medium tracking-wide uppercase" style="color:#6b6b7b;" data-page="about">About</a>
+        <a href="#" onclick="showPage('contact')" class="nav-link text-sm font-medium tracking-wide uppercase" style="color:#6b6b7b;" data-page="contact">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="toggleSearch()" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-search text-sm"></i></button>
+        <button onclick="showPage('cart')" class="relative w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-shopping-bag text-sm"></i><span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs flex items-center justify-center font-bold" style="background:linear-gradient(135deg,#c8a97e,#a6874e);display:none;">0</span></button>
+        <button onclick="toggleWishlist()" class="hidden sm:flex w-10 h-10 rounded-full items-center justify-center hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-heart text-sm"></i></button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-bars text-lg"></i></button>
+      </div>
+    </div>
+  </div>
+  <div id="searchBar" class="hidden border-t" style="border-color:#e8e2da;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="relative">
+        <input type="text" id="searchInput" placeholder="Search luxury watches..." class="w-full py-3 px-5 pr-12 rounded-full border-2 text-sm focus:outline-none transition-all" style="border-color:#e8e2da;background:#fff;" onfocus="this.style.borderColor='#c8a97e'" onblur="this.style.borderColor='#e8e2da'" onkeyup="searchWatches(this.value)">
+        <i class="fas fa-search absolute right-5 top-1/2 -translate-y-1/2" style="color:#c8a97e;"></i>
+      </div>
+      <div id="searchResults" class="mt-3 hidden"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="p-6">
+    <div class="flex items-center justify-between mb-10">
+      <span class="font-display text-xl font-bold" style="color:#1c1c2e;">CHRONO <span style="color:#c8a97e;">LUXE</span></span>
+      <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100"><i class="fas fa-times text-lg" style="color:#1c1c2e;"></i></button>
+    </div>
+    <div class="flex flex-col gap-1">
+      <a href="#" onclick="showPage('home');toggleMobileMenu()" class="py-3 px-4 rounded-xl text-base font-medium hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-home w-6" style="color:#c8a97e;"></i> Home</a>
+      <a href="#" onclick="showPage('shop');toggleMobileMenu()" class="py-3 px-4 rounded-xl text-base font-medium hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-store w-6" style="color:#c8a97e;"></i> Shop All</a>
+      <a href="#" onclick="showPage('men');toggleMobileMenu()" class="py-3 px-4 rounded-xl text-base font-medium hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-male w-6" style="color:#c8a97e;"></i> Men's Watches</a>
+      <a href="#" onclick="showPage('women');toggleMobileMenu()" class="py-3 px-4 rounded-xl text-base font-medium hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-female w-6" style="color:#c8a97e;"></i> Women's Watches</a>
+      <a href="#" onclick="showPage('about');toggleMobileMenu()" class="py-3 px-4 rounded-xl text-base font-medium hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-info-circle w-6" style="color:#c8a97e;"></i> About Us</a>
+      <a href="#" onclick="showPage('contact');toggleMobileMenu()" class="py-3 px-4 rounded-xl text-base font-medium hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-envelope w-6" style="color:#c8a97e;"></i> Contact</a>
+      <a href="#" onclick="showPage('cart');toggleMobileMenu()" class="py-3 px-4 rounded-xl text-base font-medium hover:bg-gold/10 transition-all" style="color:#1c1c2e;"><i class="fas fa-shopping-bag w-6" style="color:#c8a97e;"></i> Cart (<span class="cart-count-mobile">0</span>)</a>
+    </div>
+    <div class="mt-10 p-4 rounded-2xl" style="background:linear-gradient(135deg,#1c1c2e,#232338);">
+      <p class="text-white text-sm font-medium mb-1">Need Help?</p>
+      <p class="text-xs mb-3" style="color:#c8a97e;">Chat with us on WhatsApp</p>
+      <a href="https://wa.me/923192213153" target="_blank" class="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium"><i class="fab fa-whatsapp"></i> Chat Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center relative overflow-hidden" style="padding-top:80px;">
+    <div class="absolute inset-0" style="background:linear-gradient(135deg,#1c1c2e 0%,#2a2a45 40%,#3d3054 70%,#1c1c2e 100%);"></div>
+    <div class="absolute inset-0 opacity-10" style="background-image:url('data:image/svg+xml,%3Csvg width=60 height=60 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23c8a97e%22 fill-opacity=%220.4%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    <div class="absolute top-20 right-20 w-72 h-72 rounded-full opacity-10 anim-float" style="background:radial-gradient(circle,#c8a97e,transparent);"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-5" style="background:radial-gradient(circle,#c8a97e,transparent);animation:float 4s ease-in-out infinite 1s;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="anim-fadeUp">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-widest uppercase mb-6" style="background:rgba(200,169,126,0.15);color:#c8a97e;border:1px solid rgba(200,169,126,0.3);"><span class="w-2 h-2 rounded-full bg-gold anim-pulse-gold"></span> New Collection 2025</span>
+          </div>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 anim-fadeUp delay-100">Timeless <br><span class="gold-shimmer">Elegance</span><br>On Your Wrist</h1>
+          <p class="text-base sm:text-lg mb-8 max-w-lg anim-fadeUp delay-200" style="color:rgba(255,255,255,0.6);line-height:1.8;">Discover our curated collection of premium luxury watches. Each timepiece tells a story of craftsmanship, precision, and unparalleled style.</p>
+          <div class="flex flex-wrap gap-4 anim-fadeUp delay-300">
+            <button onclick="showPage('shop')" class="btn-gold px-8 py-4 rounded-full font-semibold text-sm tracking-wide flex items-center gap-2">Explore Collection <i class="fas fa-arrow-right text-xs"></i></button>
+            <button onclick="showPage('about')" class="px-8 py-4 rounded-full font-semibold text-sm tracking-wide flex items-center gap-2 border-2 transition-all hover:bg-white/10" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);"><i class="fas fa-play text-xs"></i> Our Story</button>
+          </div>
+          <div class="flex gap-10 mt-12 anim-fadeUp delay-400">
+            <div><div class="font-display text-3xl font-bold text-white">500+</div><div class="text-xs mt-1" style="color:rgba(255,255,255,0.4);">Luxury Watches</div></div>
+            <div><div class="font-display text-3xl font-bold text-white">50K+</div><div class="text-xs mt-1" style="color:rgba(255,255,255,0.4);">Happy Clients</div></div>
+            <div><div class="font-display text-3xl font-bold text-white">15+</div><div class="text-xs mt-1" style="color:rgba(255,255,255,0.4);">Top Brands</div></div>
+          </div>
+        </div>
+        <div class="relative anim-scaleIn delay-300">
+          <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl" style="border:2px solid rgba(200,169,126,0.3);">
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&h=700&fit=crop" alt="Featured Luxury Watch" class="w-full h-auto object-cover" style="aspect-ratio:6/7;">
+            <div class="absolute bottom-0 left-0 right-0 p-6" style="background:linear-gradient(transparent,rgba(28,28,46,0.95));">
+              <p class="text-xs font-semibold tracking-widest uppercase mb-1" style="color:#c8a97e;">Featured</p>
+              <p class="text-white font-display text-xl font-bold">Royal Chronograph GP</p>
+              <p class="text-white text-lg font-semibold mt-1">$4,299</p>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 w-40 h-40 rounded-2xl overflow-hidden shadow-xl border-4 border-cream z-20 anim-float">
+            <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=200&h=200&fit=crop" alt="Watch Detail" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Marquee -->
+  <section class="py-8 overflow-hidden" style="background:#fff;border-bottom:1px solid #e8e2da;">
+    <div class="marquee-track">
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">ROLEX</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">OMEGA</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">CARTIER</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">TAG HEUER</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">PATEK PHILIPPE</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">AUDEMARS PIGUET</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">ROLEX</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">OMEGA</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">CARTIER</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">TAG HEUER</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">PATEK PHILIPPE</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+      <span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">AUDEMARS PIGUET</span><span class="font-display text-2xl font-bold whitespace-nowrap" style="color:#e8e2da;">•</span>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Browse By</span>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3" style="color:#1c1c2e;">Shop Categories</h2>
+      <div class="w-16 h-1 mx-auto mt-4 rounded-full" style="background:linear-gradient(90deg,#c8a97e,#e8d5b5);"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="cat-card relative rounded-3xl overflow-hidden cursor-pointer" style="aspect-ratio:3/4;" onclick="showPage('men')">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&h=670&fit=crop" alt="Men's Watches" class="w-full h-full object-cover">
+        <div class="cat-overlay absolute inset-0" style="background:rgba(28,28,46,0.55);"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center cat-text">
+          <i class="fas fa-male text-4xl mb-4" style="color:#c8a97e;"></i>
+          <h3 class="font-display text-3xl font-bold text-white">Men's</h3>
+          <p class="text-sm mt-2" style="color:rgba(255,255,255,0.6);">120+ Watches</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-medium" style="color:#c8a97e;">Explore <i class="fas fa-arrow-right text-xs"></i></span>
+        </div>
+      </div>
+      <div class="cat-card relative rounded-3xl overflow-hidden cursor-pointer" style="aspect-ratio:3/4;" onclick="showPage('women')">
+        <img src="https://images.unsplash.com/photo-1548169874-53e85f753f1e?w=500&h=670&fit=crop" alt="Women's Watches" class="w-full h-full object-cover">
+        <div class="cat-overlay absolute inset-0" style="background:rgba(28,28,46,0.55);"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center cat-text">
+          <i class="fas fa-female text-4xl mb-4" style="color:#c8a97e;"></i>
+          <h3 class="font-display text-3xl font-bold text-white">Women's</h3>
+          <p class="text-sm mt-2" style="color:rgba(255,255,255,0.6);">85+ Watches</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-medium" style="color:#c8a97e;">Explore <i class="fas fa-arrow-right text-xs"></i></span>
+        </div>
+      </div>
+      <div class="cat-card relative rounded-3xl overflow-hidden cursor-pointer" style="aspect-ratio:3/4;" onclick="showPage('shop')">
+        <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=500&h=670&fit=crop" alt="Limited Edition" class="w-full h-full object-cover">
+        <div class="cat-overlay absolute inset-0" style="background:rgba(28,28,46,0.55);"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center cat-text">
+          <i class="fas fa-gem text-4xl mb-4" style="color:#c8a97e;"></i>
+          <h3 class="font-display text-3xl font-bold text-white">Limited</h3>
+          <p class="text-sm mt-2" style="color:rgba(255,255,255,0.6);">25+ Exclusive</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-medium" style="color:#c8a97e;">Explore <i class="fas fa-arrow-right text-xs"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Watches -->
+  <section class="py-20" style="background:#fff;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-14 gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Handpicked For You</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3" style="color:#1c1c2e;">Featured Watches</h2>
+        </div>
+        <button onclick="showPage('shop')" class="btn-outline-gold px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2">View All <i class="fas fa-arrow-right text-xs"></i></button>
+      </div>
+      <div id="featuredGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Sale Banner -->
+  <section class="py-20 relative overflow-hidden" style="background:linear-gradient(135deg,#1c1c2e,#2a2a45);">
+    <div class="absolute inset-0 opacity-5" style="background-image:url('data:image/svg+xml,%3Csvg width=40 height=40 viewBox=%220 0 40 40%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M20 20.5V18H0v-2h20v-2l2 3.5-2 3z%22 fill=%22%23c8a97e%22 fill-opacity=%221%22 fill-rule=%22evenodd%22/%3E%3C/svg%3E');"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-widest uppercase mb-6" style="background:rgba(200,169,126,0.15);color:#c8a97e;border:1px solid rgba(200,169,126,0.3);"><i class="fas fa-fire"></i> Limited Time Offer</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-white leading-tight mb-4">Up To <span style="color:#c8a97e;">40% Off</span><br>On Selected Items</h2>
+          <p class="text-base mb-8" style="color:rgba(255,255,255,0.5);line-height:1.8;">Don't miss our biggest sale of the season. Premium timepieces at extraordinary prices.</p>
+          <div class="flex gap-4 mb-8">
+            <div class="text-center"><div class="w-16 h-16 rounded-xl flex items-center justify-center font-display text-2xl font-bold text-white" style="background:rgba(200,169,126,0.15);border:1px solid rgba(200,169,126,0.3);" id="days">07</div><span class="text-xs mt-2 block" style="color:rgba(255,255,255,0.4);">Days</span></div>
+            <div class="text-center"><div class="w-16 h-16 rounded-xl flex items-center justify-center font-display text-2xl font-bold text-white" style="background:rgba(200,169,126,0.15);border:1px solid rgba(200,169,126,0.3);" id="hours">14</div><span class="text-xs mt-2 block" style="color:rgba(255,255,255,0.4);">Hours</span></div>
+            <div class="text-center"><div class="w-16 h-16 rounded-xl flex items-center justify-center font-display text-2xl font-bold text-white" style="background:rgba(200,169,126,0.15);border:1px solid rgba(200,169,126,0.3);" id="minutes">32</div><span class="text-xs mt-2 block" style="color:rgba(255,255,255,0.4);">Mins</span></div>
+            <div class="text-center"><div class="w-16 h-16 rounded-xl flex items-center justify-center font-display text-2xl font-bold" style="background:rgba(200,169,126,0.15);border:1px solid rgba(200,169,126,0.3);color:#c8a97e;" id="seconds">45</div><span class="text-xs mt-2 block" style="color:rgba(255,255,255,0.4);">Secs</span></div>
+          </div>
+          <button onclick="showPage('shop')" class="btn-gold px-8 py-4 rounded-full font-semibold text-sm tracking-wide">Shop The Sale <i class="fas fa-arrow-right ml-2 text-xs"></i></button>
+        </div>
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden shadow-2xl" style="border:2px solid rgba(200,169,126,0.2);">
+            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600&h=600&fit=crop" alt="Sale Watch" class="w-full" style="aspect-ratio:1/1;object-fit:cover;">
+          </div>
+          <div class="absolute -top-4 -right-4 w-24 h-24 rounded-full flex flex-col items-center justify-center anim-pulse-gold" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><span class="text-white text-2xl font-bold font-display">40%</span><span class="text-white text-xs">OFF</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Just Arrived</span>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3" style="color:#1c1c2e;">New Arrivals</h2>
+      <div class="w-16 h-1 mx-auto mt-4 rounded-full" style="background:linear-gradient(90deg,#c8a97e,#e8d5b5);"></div>
+    </div>
+    <div id="newArrivalsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-20" style="background:#fff;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Our Promise</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3" style="color:#1c1c2e;">Why Choose Chrono Luxe</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center p-6 rounded-2xl transition-all hover:shadow-lg" style="background:#f5f0eb;"><div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-certificate text-white text-xl"></i></div><h3 class="font-display text-lg font-bold mb-2" style="color:#1c1c2e;">100% Authentic</h3><p class="text-sm" style="color:#6b6b7b;line-height:1.7;">Every watch comes with verified authenticity certificates and original documentation.</p></div>
+        <div class="text-center p-6 rounded-2xl transition-all hover:shadow-lg" style="background:#f5f0eb;"><div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-shipping-fast text-white text-xl"></i></div><h3 class="font-display text-lg font-bold mb-2" style="color:#1c1c2e;">Free Shipping</h3><p class="text-sm" style="color:#6b6b7b;line-height:1.7;">Complimentary insured worldwide shipping on all orders over $500.</p></div>
+        <div class="text-center p-6 rounded-2xl transition-all hover:shadow-lg" style="background:#f5f0eb;"><div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-shield-alt text-white text-xl"></i></div><h3 class="font-display text-lg font-bold mb-2" style="color:#1c1c2e;">5 Year Warranty</h3><p class="text-sm" style="color:#6b6b7b;line-height:1.7;">Extended warranty coverage with free servicing and maintenance support.</p></div>
+        <div class="text-center p-6 rounded-2xl transition-all hover:shadow-lg" style="background:#f5f0eb;"><div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-undo text-white text-xl"></i></div><h3 class="font-display text-lg font-bold mb-2" style="color:#1c1c2e;">Easy Returns</h3><p class="text-sm" style="color:#6b6b7b;line-height:1.7;">30-day hassle-free return policy with full refund guarantee.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Testimonials</span>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3" style="color:#1c1c2e;">What Our Clients Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="testi-card p-8 rounded-2xl" style="background:#fff;border:1px solid #e8e2da;">
+        <div class="flex gap-1 mb-4"><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star star"></i></div>
+        <p class="text-sm mb-6" style="color:#6b6b7b;line-height:1.8;">"Absolutely stunning timepiece. The quality exceeded my expectations. Chrono Luxe delivered it beautifully packaged with all authenticity documents. Will definitely buy again!"</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="Client">
+          <div><p class="font-semibold text-sm" style="color:#1c1c2e;">Ahmed Khan</p><p class="text-xs" style="color:#c8a97e;">Dubai, UAE</p></div>
+        </div>
+      </div>
+      <div class="testi-card p-8 rounded-2xl" style="background:#fff;border:1px solid #e8e2da;">
+        <div class="flex gap-1 mb-4"><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star star"></i></div>
+        <p class="text-sm mb-6" style="color:#6b6b7b;line-height:1.8;">"The customer service is exceptional. They helped me choose the perfect gift for my husband. Fast shipping to Karachi and the watch was in perfect condition."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="Client">
+          <div><p class="font-semibold text-sm" style="color:#1c1c2e;">Fatima Baloch</p><p class="text-xs" style="color:#c8a97e;">Karachi, Pakistan</p></div>
+        </div>
+      </div>
+      <div class="testi-card p-8 rounded-2xl" style="background:#fff;border:1px solid #e8e2da;">
+        <div class="flex gap-1 mb-4"><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star star"></i><i class="fas fa-star-half-alt star"></i></div>
+        <p class="text-sm mb-6" style="color:#6b6b7b;line-height:1.8;">"Premium collection at competitive prices. The Rolex Datejust I purchased is genuine and came with full box and papers. Highly recommend Chrono Luxe to all watch enthusiasts."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover" alt="Client">
+          <div><p class="font-semibold text-sm" style="color:#1c1c2e;">James Morrison</p><p class="text-xs" style="color:#c8a97e;">London, UK</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter + Instagram -->
+  <section class="py-20" style="background:linear-gradient(135deg,#1c1c2e,#2a2a45);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Stay Updated</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mt-3">Join The Club</h2>
+        <p class="mt-4 text-sm max-w-md mx-auto" style="color:rgba(255,255,255,0.5);">Subscribe to get exclusive access to new arrivals, special offers, and insider-only deals.</p>
+      </div>
+      <div class="max-w-lg mx-auto flex gap-3">
+        <input type="email" placeholder="Enter your email" class="flex-1 py-4 px-6 rounded-full text-sm focus:outline-none" style="background:rgba(255,255,255,0.1);border:1px solid rgba(200,169,126,0.3);color:#fff;" onfocus="this.style.borderColor='#c8a97e'" onblur="this.style.borderColor='rgba(200,169,126,0.3)'">
+        <button onclick="showToast('Subscribed successfully! Welcome to Chrono Luxe.','success')" class="btn-gold px-8 py-4 rounded-full font-semibold text-sm whitespace-nowrap">Subscribe</button>
+      </div>
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 mt-16">
+        <a href="https://www.instagram.com/" target="_blank" class="rounded-xl overflow-hidden aspect-square group relative"><img src="https://images.unsplash.com/photo-1526045431048-f857369baa09?w=200&h=200&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Watch"><div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/60 transition-all flex items-center justify-center"><i class="fab fa-instagram text-white text-xl opacity-0 group-hover:opacity-100 transition-all"></i></div></a>
+        <a href="https://www.instagram.com/" target="_blank" class="rounded-xl overflow-hidden aspect-square group relative"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=200&h=200&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Watch"><div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/60 transition-all flex items-center justify-center"><i class="fab fa-instagram text-white text-xl opacity-0 group-hover:opacity-100 transition-all"></i></div></a>
+        <a href="https://www.instagram.com/" target="_blank" class="rounded-xl overflow-hidden aspect-square group relative"><img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=200&h=200&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Watch"><div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/60 transition-all flex items-center justify-center"><i class="fab fa-instagram text-white text-xl opacity-0 group-hover:opacity-100 transition-all"></i></div></a>
+        <a href="https://www.instagram.com/" target="_blank" class="rounded-xl overflow-hidden aspect-square group relative hidden sm:block"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=200&h=200&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Watch"><div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/60 transition-all flex items-center justify-center"><i class="fab fa-instagram text-white text-xl opacity-0 group-hover:opacity-100 transition-all"></i></div></a>
+        <a href="https://www.instagram.com/" target="_blank" class="rounded-xl overflow-hidden aspect-square group relative hidden sm:block"><img src="https://images.unsplash.com/photo-1639037687665-f45834ac6d7d?w=200&h=200&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Watch"><div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/60 transition-all flex items-center justify-center"><i class="fab fa-instagram text-white text-xl opacity-0 group-hover:opacity-100 transition-all"></i></div></a>
+        <a href="https://www.instagram.com/" target="_blank" class="rounded-xl overflow-hidden aspect-square group relative hidden sm:block"><img src="https://images.unsplash.com/photo-1606744888344-493238951221?w=200&h=200&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Watch"><div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/60 transition-all flex items-center justify-center"><i class="fab fa-instagram text-white text-xl opacity-0 group-hover:opacity-100 transition-all"></i></div></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== SHOP PAGE ==================== -->
+<div id="page-shop" class="page">
+  <section class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex items-center gap-2 text-sm mb-8" style="color:#6b6b7b;"><a href="#" onclick="showPage('home')" class="hover:text-gold transition-colors">Home</a><i class="fas fa-chevron-right text-xs" style="color:#c8a97e;"></i><span style="color:#1c1c2e;" class="font-medium">Shop All</span></div>
+    <div class="flex flex-col lg:flex-row gap-8">
+      <aside class="lg:w-64 flex-shrink-0">
+        <div class="p-6 rounded-2xl sticky top-28" style="background:#fff;border:1px solid #e8e2da;">
+          <h3 class="font-display text-xl font-bold mb-6" style="color:#1c1c2e;">Filters</h3>
+          <div class="mb-6"><h4 class="font-semibold text-sm mb-3" style="color:#1c1c2e;">Brand</h4><div class="flex flex-col gap-2"><label class="flex items-center gap-2 cursor-pointer text-sm" style="color:#6b6b7b;"><input type="checkbox" class="accent-gold" onchange="filterWatches()"> Rolex</label><label class="flex items-center gap-2 cursor-pointer text-sm" style="color:#6b6b7b;"><input type="checkbox" class="accent-gold" onchange="filterWatches()"> Omega</label><label class="flex items-center gap-2 cursor-pointer text-sm" style="color:#6b6b7b;"><input type="checkbox" class="accent-gold" onchange="filterWatches()"> Cartier</label><label class="flex items-center gap-2 cursor-pointer text-sm" style="color:#6b6b7b;"><input type="checkbox" class="accent-gold" onchange="filterWatches()"> Tag Heuer</label><label class="flex items-center gap-2 cursor-pointer text-sm" style="color:#6b6b7b;"><input type="checkbox" class="accent-gold" onchange="filterWatches()"> Patek Philippe</label></div></div>
+          <div class="mb-6"><h4 class="font-semibold text-sm mb-3" style="color:#1c1c2e;">Price Range</h4><input type="range" min="500" max="50000" value="50000" class="w-full accent-gold" id="priceRange" oninput="document.getElementById('priceVal').textContent='$'+Number(this.value).toLocaleString();filterWatches()"><div class="flex justify-between text-xs mt-1" style="color:#6b6b7b;"><span>$500</span><span id="priceVal" class="font-semibold" style="color:#c8a97e;">$50,000</span></div></div>
+          <div class="mb-6"><h4 class="font-semibold text-sm mb-3" style="color:#1c1c2e;">Type</h4><div class="flex flex-wrap gap-2"><span class="filter-chip active" onclick="this.classList.toggle('active');filterWatches()">All</span><span class="filter-chip" onclick="this.classList.toggle('active');filterWatches()">Automatic</span><span class="filter-chip" onclick="this.classList.toggle('active');filterWatches()">Quartz</span><span class="filter-chip" onclick="this.classList.toggle('active');filterWatches()">Chronograph</span></div></div>
+          <button onclick="showPage('shop')" class="w-full btn-outline-gold py-3 rounded-full text-sm font-medium mt-2">Reset Filters</button>
+        </div>
+      </aside>
+      <div class="flex-1">
+        <div class="flex items-center justify-between mb-6">
+          <p class="text-sm" style="color:#6b6b7b;"><span id="shopCount" class="font-bold" style="color:#1c1c2e;">16</span> products</p>
+          <select class="py-2 px-4 rounded-full text-sm focus:outline-none cursor-pointer" style="border:1px solid #e8e2da;background:#fff;color:#1c1c2e;"><option>Sort by: Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Newest First</option></select>
+        </div>
+        <div id="shopGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== MEN'S PAGE ==================== -->
+<div id="page-men" class="page">
+  <section class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex items-center gap-2 text-sm mb-8" style="color:#6b6b7b;"><a href="#" onclick="showPage('home')" class="hover:text-gold transition-colors">Home</a><i class="fas fa-chevron-right text-xs" style="color:#c8a97e;"></i><span style="color:#1c1c2e;" class="font-medium">Men's Watches</span></div>
+    <div class="text-center mb-14">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Collection</span>
+      <h1 class="font-display text-5xl font-bold mt-3" style="color:#1c1c2e;">Men's Watches</h1>
+      <p class="mt-3 text-sm max-w-lg mx-auto" style="color:#6b6b7b;">Discover bold, sophisticated timepieces designed for the modern gentleman.</p>
+    </div>
+    <div id="menGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </section>
+</div>
+
+<!-- ==================== WOMEN'S PAGE ==================== -->
+<div id="page-women" class="page">
+  <section class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex items-center gap-2 text-sm mb-8" style="color:#6b6b7b;"><a href="#" onclick="showPage('home')" class="hover:text-gold transition-colors">Home</a><i class="fas fa-chevron-right text-xs" style="color:#c8a97e;"></i><span style="color:#1c1c2e;" class="font-medium">Women's Watches</span></div>
+    <div class="text-center mb-14">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Collection</span>
+      <h1 class="font-display text-5xl font-bold mt-3" style="color:#1c1c2e;">Women's Watches</h1>
+      <p class="mt-3 text-sm max-w-lg mx-auto" style="color:#6b6b7b;">Elegant and refined timepieces that complement every style and occasion.</p>
+    </div>
+    <div id="womenGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </section>
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div id="page-about" class="page">
+  <section class="relative py-32 overflow-hidden" style="background:linear-gradient(135deg,#1c1c2e,#2a2a45);">
+    <div class="absolute inset-0 opacity-10" style="background-image:url('data:image/svg+xml,%3Csvg width=60 height=60 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23c8a97e%22 fill-opacity=%220.3%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Our Story</span>
+      <h1 class="font-display text-5xl sm:text-6xl font-bold text-white mt-4">About Chrono Luxe</h1>
+      <p class="mt-4 text-base max-w-2xl mx-auto" style="color:rgba(255,255,255,0.5);">A passion for horology that began in Turbat and reached the world.</p>
+    </div>
+  </section>
+  <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div><img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=600&h=700&fit=crop" class="rounded-3xl w-full shadow-xl" style="aspect-ratio:6/7;object-fit:cover;" alt="About Chrono Luxe"></div>
+      <div>
+        <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Est. 2018</span>
+        <h2 class="font-display text-4xl font-bold mt-3 mb-6" style="color:#1c1c2e;">From Turbat To The World</h2>
+        <p class="text-sm mb-4" style="color:#6b6b7b;line-height:1.9;">Chrono Luxe was founded by <strong style="color:#1c1c2e;">Yousif Baloch</strong>, a watch enthusiast from <strong style="color:#1c1c2e;">Turbat, Balochistan</strong>. What started as a small collection of curated timepieces has grown into one of the most trusted online destinations for luxury watches.</p>
+        <p class="text-sm mb-4" style="color:#6b6b7b;line-height:1.9;">Our mission is simple: to make authentic luxury watches accessible to collectors and enthusiasts worldwide, with transparent pricing, guaranteed authenticity, and exceptional customer service.</p>
+        <p class="text-sm mb-8" style="color:#6b6b7b;line-height:1.9;">Every watch in our collection is personally inspected, verified, and comes with full documentation. We believe that owning a luxury timepiece should be a joyful, confidence-inspiring experience.</p>
+        <div class="grid grid-cols-3 gap-6"><div class="text-center"><div class="font-display text-3xl font-bold" style="color:#c8a97e;">7+</div><div class="text-xs mt-1" style="color:#6b6b7b;">Years Experience</div></div><div class="text-center"><div class="font-display text-3xl font-bold" style="color:#c8a97e;">15+</div><div class="text-xs mt-1" style="color:#6b6b7b;">Luxury Brands</div></div><div class="text-center"><div class="font-display text-3xl font-bold" style="color:#c8a97e;">50K+</div><div class="text-xs mt-1" style="color:#6b6b7b;">Happy Customers</div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="py-20" style="background:#fff;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">The Visionary</span>
+      <h2 class="font-display text-4xl font-bold mt-3 mb-12" style="color:#1c1c2e;">Meet Our Founder</h2>
+      <div class="max-w-md mx-auto">
+        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden mb-6 shadow-xl" style="border:4px solid #c8a97e;"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face" class="w-full h-full object-cover" alt="Yousif Baloch"></div>
+        <h3 class="font-display text-2xl font-bold" style="color:#1c1c2e;">Yousif Baloch</h3>
+        <p class="text-sm font-medium mt-1" style="color:#c8a97e;">Founder & CEO</p>
+        <p class="text-sm mt-4" style="color:#6b6b7b;line-height:1.8;">Born and raised in Turbat, Balochistan. Yousif's passion for watches started at age 15 when he inherited his grandfather's vintage timepiece. Today, he leads Chrono Luxe with the same passion and dedication.</p>
+        <div class="flex justify-center gap-4 mt-6">
+          <a href="https://wa.me/923192213153" target="_blank" class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(200,169,126,0.15);color:#c8a97e;"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(200,169,126,0.15);color:#c8a97e;"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(200,169,126,0.15);color:#c8a97e;"><i class="fab fa-facebook-f"></i></a>
+          <a href="mailto:yousif@chronoluxe.com" class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(200,169,126,0.15);color:#c8a97e;"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Resources</span>
+      <h2 class="font-display text-4xl font-bold mt-3" style="color:#1c1c2e;">Trusted Watch Resources</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="https://www.rolex.com/" target="_blank" class="p-6 rounded-2xl text-center transition-all hover:shadow-lg hover:-translate-y-1" style="background:#fff;border:1px solid #e8e2da;"><i class="fas fa-external-link-alt text-lg mb-3" style="color:#c8a97e;"></i><p class="font-semibold text-sm" style="color:#1c1c2e;">Rolex Official</p><p class="text-xs mt-1" style="color:#6b6b7b;">rolex.com</p></a>
+      <a href="https://www.omegawatches.com/" target="_blank" class="p-6 rounded-2xl text-center transition-all hover:shadow-lg hover:-translate-y-1" style="background:#fff;border:1px solid #e8e2da;"><i class="fas fa-external-link-alt text-lg mb-3" style="color:#c8a97e;"></i><p class="font-semibold text-sm" style="color:#1c1c2e;">Omega Watches</p><p class="text-xs mt-1" style="color:#6b6b7b;">omegawatches.com</p></a>
+      <a href="https://www.cartier.com/" target="_blank" class="p-6 rounded-2xl text-center transition-all hover:shadow-lg hover:-translate-y-1" style="background:#fff;border:1px solid #e8e2da;"><i class="fas fa-external-link-alt text-lg mb-3" style="color:#c8a97e;"></i><p class="font-semibold text-sm" style="color:#1c1c2e;">Cartier Official</p><p class="text-xs mt-1" style="color:#6b6b7b;">cartier.com</p></a>
+      <a href="https://www.tagheuer.com/" target="_blank" class="p-6 rounded-2xl text-center transition-all hover:shadow-lg hover:-translate-y-1" style="background:#fff;border:1px solid #e8e2da;"><i class="fas fa-external-link-alt text-lg mb-3" style="color:#c8a97e;"></i><p class="font-semibold text-sm" style="color:#1c1c2e;">TAG Heuer</p><p class="text-xs mt-1" style="color:#6b6b7b;">tagheuer.com</p></a>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div id="page-contact" class="page">
+  <section class="relative py-32 overflow-hidden" style="background:linear-gradient(135deg,#1c1c2e,#2a2a45);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <span class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;">Get In Touch</span>
+      <h1 class="font-display text-5xl sm:text-6xl font-bold text-white mt-4">Contact Us</h1>
+      <p class="mt-4 text-base max-w-2xl mx-auto" style="color:rgba(255,255,255,0.5);">Have a question? We'd love to hear from you. Reach out via any channel below.</p>
+    </div>
+  </section>
+  <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2 space-y-6">
+        <a href="https://wa.me/923192213153" target="_blank" class="flex items-start gap-4 p-6 rounded-2xl transition-all hover:shadow-lg" style="background:#fff;border:1px solid #e8e2da;"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#25d366,#128c7e);"><i class="fab fa-whatsapp text-white text-xl"></i></div><div><h3 class="font-semibold text-sm" style="color:#1c1c2e;">WhatsApp</h3><p class="text-sm mt-1" style="color:#c8a97e;">+92 319 221 3153</p><p class="text-xs mt-1" style="color:#6b6b7b;">Click to chat directly</p></div></a>
+        <a href="mailto:yousif@chronoluxe.com" class="flex items-start gap-4 p-6 rounded-2xl transition-all hover:shadow-lg" style="background:#fff;border:1px solid #e8e2da;"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-envelope text-white text-lg"></i></div><div><h3 class="font-semibold text-sm" style="color:#1c1c2e;">Email</h3><p class="text-sm mt-1" style="color:#c8a97e;">yousif@chronoluxe.com</p><p class="text-xs mt-1" style="color:#6b6b7b;">Reply within 24 hours</p></div></a>
+        <div class="flex items-start gap-4 p-6 rounded-2xl" style="background:#fff;border:1px solid #e8e2da;"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-map-marker-alt text-white text-lg"></i></div><div><h3 class="font-semibold text-sm" style="color:#1c1c2e;">Location</h3><p class="text-sm mt-1" style="color:#c8a97e;">Turbat, Balochistan</p><p class="text-xs mt-1" style="color:#6b6b7b;">Pakistan</p></div></div>
+        <div class="flex items-start gap-4 p-6 rounded-2xl" style="background:#fff;border:1px solid #e8e2da;"><div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-clock text-white text-lg"></i></div><div><h3 class="font-semibold text-sm" style="color:#1c1c2e;">Working Hours</h3><p class="text-sm mt-1" style="color:#c8a97e;">Mon - Sat: 9AM - 9PM</p><p class="text-xs mt-1" style="color:#6b6b7b;">Sunday: 12PM - 6PM</p></div></div>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="p-8 rounded-2xl" style="background:#fff;border:1px solid #e8e2da;">
+          <h3 class="font-display text-2xl font-bold mb-6" style="color:#1c1c2e;">Send Us A Message</h3>
+          <form onsubmit="event.preventDefault();showToast('Message sent successfully! We will reply soon.','success');this.reset();">
+            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+              <div><label class="text-xs font-medium mb-1.5 block" style="color:#1c1c2e;">Full Name</label><input type="text" required placeholder="Your name" class="w-full py-3 px-4 rounded-xl text-sm focus:outline-none transition-all" style="border:1px solid #e8e2da;" onfocus="this.style.borderColor='#c8a97e'" onblur="this.style.borderColor='#e8e2da'"></div>
+              <div><label class="text-xs font-medium mb-1.5 block" style="color:#1c1c2e;">Email</label><input type="email" required placeholder="your@email.com" class="w-full py-3 px-4 rounded-xl text-sm focus:outline-none transition-all" style="border:1px solid #e8e2da;" onfocus="this.style.borderColor='#c8a97e'" onblur="this.style.borderColor='#e8e2da'"></div>
+            </div>
+            <div class="mb-4"><label class="text-xs font-medium mb-1.5 block" style="color:#1c1c2e;">Phone / WhatsApp</label><input type="tel" placeholder="+92 XXX XXXXXXX" class="w-full py-3 px-4 rounded-xl text-sm focus:outline-none transition-all" style="border:1px solid #e8e2da;" onfocus="this.style.borderColor='#c8a97e'" onblur="this.style.borderColor='#e8e2da'"></div>
+            <div class="mb-4"><label class="text-xs font-medium mb-1.5 block" style="color:#1c1c2e;">Subject</label><select class="w-full py-3 px-4 rounded-xl text-sm focus:outline-none cursor-pointer" style="border:1px solid #e8e2da;color:#6b6b7b;" onfocus="this.style.borderColor='#c8a97e'" onblur="this.style.borderColor='#e8e2da'"><option>General Inquiry</option><option>Order Status</option><option>Watch Authentication</option><option>Return / Exchange</option><option>Wholesale Inquiry</option></select></div>
+            <div class="mb-6"><label class="text-xs font-medium mb-1.5 block" style="color:#1c1c2e;">Message</label><textarea rows="5" required placeholder="Tell us how we can help..." class="w-full py-3 px-4 rounded-xl text-sm focus:outline-none transition-all resize-none" style="border:1px solid #e8e2da;" onfocus="this.style.borderColor='#c8a97e'" onblur="this.style.borderColor='#e8e2da'"></textarea></div>
+            <button type="submit" class="btn-gold w-full py-4 rounded-xl font-semibold text-sm tracking-wide">Send Message <i class="fas fa-paper-plane ml-2"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== CART PAGE ==================== -->
+<div id="page-cart" class="page">
+  <section class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex items-center gap-2 text-sm mb-8" style="color:#6b6b7b;"><a href="#" onclick="showPage('home')" class="hover:text-gold transition-colors">Home</a><i class="fas fa-chevron-right text-xs" style="color:#c8a97e;"></i><span style="color:#1c1c2e;" class="font-medium">Shopping Cart</span></div>
+    <h1 class="font-display text-4xl font-bold mb-10" style="color:#1c1c2e;">Shopping Cart</h1>
+    <div id="cartEmpty" class="text-center py-20"><i class="fas fa-shopping-bag text-6xl mb-6" style="color:#e8e2da;"></i><h2 class="font-display text-2xl font-bold mb-3" style="color:#1c1c2e;">Your Cart is Empty</h2><p class="text-sm mb-6" style="color:#6b6b7b;">Looks like you haven't added any watches yet.</p><button onclick="showPage('shop')" class="btn-gold px-8 py-3 rounded-full font-semibold text-sm">Start Shopping</button></div>
+    <div id="cartContent" class="hidden">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-4" id="cartItems"></div>
+        <div>
+          <div class="p-6 rounded-2xl sticky top-28" style="background:#fff;border:1px solid #e8e2da;">
+            <h3 class="font-display text-xl font-bold mb-6" style="color:#1c1c2e;">Order Summary</h3>
+            <div class="space-y-3 mb-6">
+              <div class="flex justify-between text-sm"><span style="color:#6b6b7b;">Subtotal</span><span id="cartSubtotal" class="font-semibold" style="color:#1c1c2e;">$0</span></div>
+              <div class="flex justify-between text-sm"><span style="color:#6b6b7b;">Shipping</span><span class="font-semibold" style="color:#2d8a4e;">Free</span></div>
+              <div class="flex justify-between text-sm"><span style="color:#6b6b7b;">Tax</span><span id="cartTax" class="font-semibold" style="color:#1c1c2e;">$0</span></div>
+              <hr style="border-color:#e8e2da;">
+              <div class="flex justify-between text-base"><span class="font-bold" style="color:#1c1c2e;">Total</span><span id="cartTotal" class="font-bold" style="color:#c8a97e;">$0</span></div>
+            </div>
+            <button onclick="showToast('Order placed successfully! Check WhatsApp for confirmation.','success')" class="btn-gold w-full py-4 rounded-xl font-semibold text-sm tracking-wide mb-3">Checkout <i class="fas fa-lock ml-2 text-xs"></i></button>
+            <a href="https://wa.me/923192213153?text=Hi! I'd like to place an order from Chrono Luxe." target="_blank" class="w-full py-4 rounded-xl font-semibold text-sm tracking-wide flex items-center justify-center gap-2 transition-all hover:bg-green-600" style="background:#25d366;color:#fff;"><i class="fab fa-whatsapp text-lg"></i> Order via WhatsApp</a>
+            <button onclick="showPage('shop')" class="w-full py-3 mt-2 text-sm font-medium transition-colors hover:text-gold" style="color:#6b6b7b;">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== WATCH DETAIL MODAL ==================== -->
+<div class="modal-overlay" id="watchModal">
+  <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative" style="box-shadow:0 25px 80px rgba(0,0,0,0.3);">
+    <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 transition-all"><i class="fas fa-times" style="color:#1c1c2e;"></i></button>
+    <div class="grid md:grid-cols-2">
+      <div class="relative overflow-hidden rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none" style="background:#f5f0eb;">
+        <img id="modalImg" src="" alt="" class="w-full" style="aspect-ratio:1/1;object-fit:cover;">
+        <div id="modalBadge" class="absolute top-4 left-4 px-3 py-1.5 rounded-full text-xs font-bold text-white"></div>
+      </div>
+      <div class="p-8">
+        <span id="modalBrand" class="text-xs font-semibold tracking-widest uppercase" style="color:#c8a97e;"></span>
+        <h2 id="modalName" class="font-display text-2xl font-bold mt-2 mb-2" style="color:#1c1c2e;"></h2>
+        <div class="flex items-center gap-2 mb-4"><div class="flex gap-0.5" id="modalStars"></div><span id="modalReviews" class="text-xs" style="color:#6b6b7b;"></span></div>
+        <div class="flex items-baseline gap-3 mb-6"><span id="modalPrice" class="font-display text-3xl font-bold" style="color:#c8a97e;"></span><span id="modalOldPrice" class="text-lg line-through" style="color:#c8c8c8;"></span></div>
+        <p id="modalDesc" class="text-sm mb-6" style="color:#6b6b7b;line-height:1.8;"></p>
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="p-3 rounded-xl" style="background:#f5f0eb;"><p class="text-xs" style="color:#6b6b7b;">Movement</p><p id="modalMovement" class="text-sm font-semibold mt-0.5" style="color:#1c1c2e;"></p></div>
+          <div class="p-3 rounded-xl" style="background:#f5f0eb;"><p class="text-xs" style="color:#6b6b7b;">Case Size</p><p id="modalSize" class="text-sm font-semibold mt-0.5" style="color:#1c1c2e;"></p></div>
+          <div class="p-3 rounded-xl" style="background:#f5f0eb;"><p class="text-xs" style="color:#6b6b7b;">Water Resistance</p><p id="modalWater" class="text-sm font-semibold mt-0.5" style="color:#1c1c2e;"></p></div>
+          <div class="p-3 rounded-xl" style="background:#f5f0eb;"><p class="text-xs" style="color:#6b6b7b;">Material</p><p id="modalMaterial" class="text-sm font-semibold mt-0.5" style="color:#1c1c2e;"></p></div>
+        </div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="flex items-center"><button class="qty-btn rounded-l-xl" onclick="changeModalQty(-1)">-</button><div id="modalQty" class="w-12 h-8 flex items-center justify-center text-sm font-semibold" style="border-top:1px solid #e8e2da;border-bottom:1px solid #e8e2da;">1</div><button class="qty-btn rounded-r-xl" onclick="changeModalQty(1)">+</button></div>
+          <button id="modalAddBtn" onclick="addFromModal()" class="btn-gold flex-1 py-3 rounded-xl font-semibold text-sm"><i class="fas fa-shopping-bag mr-2"></i> Add to Cart</button>
+        </div>
+        <button id="modalWishBtn" onclick="toggleModalWish()" class="w-full py-3 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-all" style="border:1px solid #e8e2da;color:#6b6b7b;"><i class="far fa-heart"></i> Add to Wishlist</button>
+        <div class="mt-6 pt-6" style="border-top:1px solid #e8e2da;">
+          <p class="text-xs mb-3" style="color:#6b6b7b;">Quick Links:</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://wa.me/923192213153" target="_blank" class="text-xs px-3 py-1.5 rounded-full flex items-center gap-1 transition-all hover:opacity-80" style="background:rgba(37,211,102,0.1);color:#25d366;"><i class="fab fa-whatsapp"></i> Ask about this</a>
+            <a href="https://www.instagram.com/" target="_blank" class="text-xs px-3 py-1.5 rounded-full flex items-center gap-1 transition-all hover:opacity-80" style="background:rgba(200,169,126,0.1);color:#c8a97e;"><i class="fab fa-instagram"></i> Share</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer style="background:#1c1c2e;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#c8a97e,#a6874e);"><i class="fas fa-clock text-white text-sm"></i></div><div><span class="font-display text-lg font-bold text-white">CHRONO</span><span class="font-display text-lg font-light" style="color:#c8a97e;"> LUXE</span></div></div>
+        <p class="text-sm mb-5" style="color:rgba(255,255,255,0.4);line-height:1.8;">Your trusted destination for authentic luxury watches. Curated with passion from Turbat, Balochistan.</p>
+        <div class="flex gap-3">
+          <a href="https://wa.me/923192213153" target="_blank" class="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);"><i class="fab fa-whatsapp text-sm"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" class="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);"><i class="fab fa-instagram text-sm"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" class="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);"><i class="fab fa-facebook-f text-sm"></i></a>
+          <a href="https://twitter.com/" target="_blank" class="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);"><i class="fab fa-x-twitter text-sm"></i></a>
+          <a href="https://www.youtube.com/" target="_blank" class="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);"><i class="fab fa-youtube text-sm"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm text-white mb-5 tracking-wide">Quick Links</h4>
+        <div class="flex flex-col gap-3">
+          <a href="#" onclick="showPage('home')" class="text-sm transition-colors hover:text-gold" style="color:rgba(255,255,255,0.4);">Home</a>
+          <a href="#" onclick="showPage('shop')" class="text-sm transition-colors hover:text-gold" style="color:rgba(255,255,255,0.4);">Shop All</a>
+          <a href="#" onclick="showPage('men')" class="text-sm transition-colors hover:text-gold" style="color:rgba(255,255,255,0.4);">Men's Watches</a>
+          <a href="#" onclick="showPage('women')" class="text-sm transition-colors hover:text-gold" style="color:rgba(255,255,255,0.4);">Women's Watches</a>
+          <a href="#" onclick="showPage('about')" class="text-sm transition-colors hover:text-gold" style="color:rgba(255,255,255,0.4);">About Us</a>
+          <a href="#" onclick="showPage('contact')" class="text-sm transition-colors hover:text-gold" style="color:rgba(255,255,255,0.4);">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm text-white mb-5 tracking-wide">Top Brands</h4>
+        <div class="flex flex-col gap-3">
+          <a href="https://www.rolex.com/" target="_blank" class="text-sm transition-colors hover:text-gold flex items-center gap-2" style="color:rgba(255,255,255,0.4);">Rolex <i class="fas fa-external-link-alt text-xs" style="opacity:0.3;"></i></a>
+          <a href="https://www.omegawatches.com/" target="_blank" class="text-sm transition-colors hover:text-gold flex items-center gap-2" style="color:rgba(255,255,255,0.4);">Omega <i class="fas fa-external-link-alt text-xs" style="opacity:0.3;"></i></a>
+          <a href="https://www.cartier.com/" target="_blank" class="text-sm transition-colors hover:text-gold flex items-center gap-2" style="color:rgba(255,255,255,0.4);">Cartier <i class="fas fa-external-link-alt text-xs" style="opacity:0.3;"></i></a>
+          <a href="https://www.tagheuer.com/" target="_blank" class="text-sm transition-colors hover:text-gold flex items-center gap-2" style="color:rgba(255,255,255,0.4);">TAG Heuer <i class="fas fa-external-link-alt text-xs" style="opacity:0.3;"></i></a>
+          <a href="https://www.patek.com/" target="_blank" class="text-sm transition-colors hover:text-gold flex items-center gap-2" style="color:rgba(255,255,255,0.4);">Patek Philippe <i class="fas fa-external-link-alt text-xs" style="opacity:0.3;"></i></a>
+          <a href="https://www.audemarspiguet.com/" target="_blank" class="text-sm transition-colors hover:text-gold flex items-center gap-2" style="color:rgba(255,255,255,0.4);">Audemars Piguet <i class="fas fa-external-link-alt text-xs" style="opacity:0.3;"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm text-white mb-5 tracking-wide">Contact Info</h4>
+        <div class="flex flex-col gap-4">
+          <a href="https://wa.me/923192213153" target="_blank" class="flex items-center gap-3 text-sm transition-colors hover:text-gold" style="color:rgba(255,255,255,0.4);"><i class="fab fa-whatsapp" style="color:#25d366;"></i> +92 319 221 3153</a>
+          <a href="mailto:yousif@chronoluxe.com" class="flex items-center gap-3 text-sm transition-colors hover:text-gold" style="color:rgba(255,255,255,0.4);"><i class="fas fa-envelope" style="color:#c8a97e;"></i> yousif@chronoluxe.com</a>
+          <div class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.4);"><i class="fas fa-map-marker-alt mt-0.5" style="color:#c8a97e;"></i> Turbat, Balochistan, Pakistan</div>
+        </div>
+        <div class="mt-6"><p class="text-xs mb-3" style="color:rgba(255,255,255,0.3);">We Accept:</p><div class="flex gap-2"><div class="px-3 py-1.5 rounded text-xs font-bold" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);">VISA</div><div class="px-3 py-1.5 rounded text-xs font-bold" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);">MC</div><div class="px-3 py-1.5 rounded text-xs font-bold" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);">AMEX</div><div class="px-3 py-1.5 rounded text-xs font-bold" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);">PayPal</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="py-5 px-4 sm:px-6 lg:px-8" style="border-top:1px solid rgba(255,255,255,0.08);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs" style="color:rgba(255,255,255,0.3);">&copy; 2025 Chrono Luxe. All rights reserved.</p>
+      <p class="text-xs" style="color:rgba(255,255,255,0.3);">Created with <i class="fas fa-heart text-xs" style="color:#c8a97e;"></i> by <strong style="color:#c8a97e;">Yousif Baloch</strong> — Turbat, Balochistan</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/923192213153?text=Hi! I'm interested in your luxury watches." target="_blank" class="whatsapp-float" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Toast -->
+<div id="toast" class="toast toast-success"><i class="fas fa-check-circle mr-2"></i><span id="toastMsg"></span></div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ===== WATCH DATA WITH REAL WATCH PHOTOS FROM UNSPLASH =====
+const watches = [
+  { id:1, name:"Royal Chronograph GP", brand:"Rolex", price:4299, oldPrice:4999, category:"men", type:"Chronograph", movement:"Automatic", size:"42mm", water:"100m", material:"Stainless Steel", img:"photo-1523170335258-f5ed11844a49", badge:"Best Seller", rating:5, reviews:124, desc:"A masterpiece of horological engineering featuring a self-winding mechanical movement, 18k gold bezel, and scratch-resistant sapphire crystal. The ultimate statement of luxury." },
+  { id:2, name:"Seamaster Diver 300M", brand:"Omega", price:3899, oldPrice:4500, category:"men", type:"Automatic", movement:"Co-Axial Automatic", size:"41mm", water:"300m", material:"Titanium", img:"photo-1587836374828-4dbafa94cf0e", badge:"New", rating:5, reviews:89, desc:"Professional diving watch with helium escape valve, unidirectional rotating bezel, and luminous hands. Designed for the depths of the ocean." },
+  { id:3, name:"Tank Francaise", brand:"Cartier", price:5199, oldPrice:0, category:"women", type:"Quartz", movement:"Quartz", size:"30mm", water:"30m", material:"18k Rose Gold", img:"photo-1548169874-53e85f753f1e", badge:"Premium", rating:5, reviews:67, desc:"An icon of elegant design. The Tank Francaise features a rectangular case with Roman numerals, blue steel hands, and a signature bracelet." },
+  { id:4, name:"Carrera Chronograph", brand:"Tag Heuer", price:3299, oldPrice:3800, category:"men", type:"Chronograph", movement:"Automatic", size:"44mm", water:"100m", material:"Stainless Steel", img:"photo-1524592094714-0f0654e20314", badge:"", rating:4, reviews:156, desc:"Inspired by motorsport heritage, the Carrera combines precision timing with bold aesthetics. Tachymeter bezel and triple-register dial." },
+  { id:5, name:"Nautilus 5711", brand:"Patek Philippe", price:42999, oldPrice:0, category:"men", type:"Automatic", movement:"Caliber 26-330 S C", size:"40mm", water:"120m", material:"Rose Gold", img:"photo-1612817159949-195b6eb9e31a", badge:"Exclusive", rating:5, reviews:34, desc:"One of the most sought-after watches in the world. The Nautilus features the iconic porthole design with a horizontal embossed dial." },
+  { id:6, name:"Ballon Bleu de Cartier", brand:"Cartier", price:6799, oldPrice:7500, category:"women", type:"Automatic", movement:"Automatic", size:"33mm", water:"30m", material:"18k White Gold", img:"photo-1533139502658-0198f920d8e8", badge:"Popular", rating:5, reviews:91, desc:"A spherical wonder with a unique crown nestled in a sapphire cabochon. The curved case follows the wrist with exceptional grace." },
+  { id:7, name:"Submariner Date", brand:"Rolex", price:9499, oldPrice:11000, category:"men", type:"Automatic", movement:"Caliber 3235", size:"41mm", water:"300m", material:"Oystersteel", img:"photo-1508685096489-7aacd43bd3b1", badge:"Iconic", rating:5, reviews:203, desc:"The definitive diving watch. Unidirectional rotatable bezel, Chromalight display, and 70-hour power reserve. A legend since 1953." },
+  { id:8, name:"Speedmaster Moonwatch", brand:"Omega", price:5499, oldPrice:6200, category:"men", type:"Chronograph", movement:"Manual Winding", size:"42mm", water:"50m", material:"Stainless Steel", img:"photo-1526045431048-f857369baa09", badge:"Legendary", rating:5, reviews:178, desc:"The first watch worn on the moon. Manual-winding chronograph with tachymeter scale, Hesalite crystal, and NASA heritage." },
+  { id:9, name:"Santos de Cartier", brand:"Cartier", price:7299, oldPrice:0, category:"women", type:"Automatic", movement:"Automatic", size:"35mm", water:"100m", material:"Stainless Steel & Gold", img:"photo-1614164185128-e4ec99c436d7", badge:"Elegant", rating:4, reviews:56, desc:"One of the first wristwatches ever created, originally designed for aviator Alberto Santos-Dumont. Square case with exposed screws." },
+  { id:10, name:"Monaco Calibre Heuer", brand:"Tag Heuer", price:5999, oldPrice:6800, category:"men", type:"Chronograph", movement:"Automatic", size:"39mm", water:"100m", material:"Stainless Steel", img:"photo-1594534475808-b18fc33b045e", badge:"Retro", rating:4, reviews:72, desc:"The square-faced racing chronograph made famous by Steve McQueen in Le Mans. Iconic blue dial with crown on the left side." },
+  { id:11, name:"Royal Oak Offshore", brand:"Audemars Piguet", price:28999, oldPrice:0, category:"men", type:"Chronograph", movement:"Automatic", size:"42mm", water:"100m", material:"Forged Carbon", img:"photo-1618220179428-22790b461013", badge:"Ultra Premium", rating:5, reviews:28, desc:"The bold, sporty evolution of the Royal Oak. Octagonal bezel, mega tapisserie dial, and rubber-clad pushers for a modern edge." },
+  { id:12, name:"Constellation Petite", brand:"Omega", price:3199, oldPrice:3700, category:"women", type:"Quartz", movement:"Quartz", size:"27mm", water:"100m", material:"Rose Gold & Steel", img:"photo-1547996160-81dfa63595aa", badge:"Sale", rating:4, reviews:83, desc:"Refined feminine watch with signature claw design, silk-like dial, and diamond-paved bezel. A timeless accessory for every occasion." },
+  { id:13, name:"Daytona Platinum", brand:"Rolex", price:34999, oldPrice:0, category:"men", type:"Chronograph", movement:"Caliber 4131", size:"40mm", water:"100m", material:"Platinum", img:"photo-1639037687665-f45834ac6d7d", badge:"Ultra Rare", rating:5, reviews:15, desc:"The crown jewel of motorsport chronographs. Ice blue dial, Cerachrom bezel, and the new generation caliper-style chronograph bridge." },
+  { id:14, name:"Happy Diamonds", brand:"Chopard", price:8999, oldPrice:10200, category:"women", type:"Quartz", movement:"Quartz", size:"36mm", water:"30m", material:"18k Rose Gold", img:"photo-1606744888344-493238951221", badge:"Luxury", rating:5, reviews:44, desc:"Playful elegance with dancing diamonds between two sapphire crystals. A signature Chopard design that radiates joy and sophistication." },
+  { id:15, name:"Aquatimer Deep Three", brand:"IWC", price:7499, oldPrice:0, category:"men", type:"Automatic", movement:"Automatic", size:"46mm", water:"200m", material:"Titanium", img:"photo-1509048191080-d2984bad6ae5", badge:"Professional", rating:4, reviews:37, desc:"Engineered for extreme depths with a mechanical depth gauge. Split-minute marker and safe dive interval for professional divers." },
+  { id:16, name:"Lange 1", brand:"A. Lange & Sohne", price:39999, oldPrice:0, category:"men", type:"Automatic", movement:"Manual Winding", size:"38.5mm", water:"30m", material:"18k White Gold", img:"photo-1618397746666-63405ce5d015", badge:"Masterpiece", rating:5, reviews:19, desc:"The watch that restarted a legend. Asymmetric dial with outsize date, twin mainspring barrels, and hand-finished movement visible through sapphire caseback." }
+];
+
+// Helper to get image URL
+function getImg(id, w, h) {
+  const watch = watches.find(x => x.id === id);
+  if (watch) return `https://images.unsplash.com/${watch.img}?w=${w}&h=${h}&fit=crop`;
+  return '';
+}
+function getImgById(imgId, w, h) {
+  return `https://images.unsplash.com/${imgId}?w=${w}&h=${h}&fit=crop`;
+}
+
+let cart = [];
+let wishlist = [];
+let currentModalWatch = null;
+let modalQty = 1;
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.remove('active-link');
+    l.style.color = '#6b6b7b';
+    if (l.dataset.page === page) { l.classList.add('active-link'); l.style.color = '#1c1c2e'; }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'shop') renderShopGrid();
+  if (page === 'men') renderMenGrid();
+  if (page === 'women') renderWomenGrid();
+  if (page === 'cart') renderCart();
+}
+
+function watchCard(w) {
+  const inCart = cart.find(c => c.id === w.id);
+  const inWish = wishlist.includes(w.id);
+  const discount = w.oldPrice ? Math.round((1 - w.price / w.oldPrice) * 100) : 0;
+  return `<div class="watch-card rounded-2xl overflow-hidden" style="background:#fff;border:1px solid #e8e2da;">
+    <div class="relative overflow-hidden cursor-pointer" style="aspect-ratio:4/5;background:#f5f0eb;" onclick="openModal(${w.id})">
+      <img src="${getImgById(w.img, 400, 500)}" alt="${w.name}" class="watch-img w-full h-full object-cover" loading="lazy">
+      ${w.badge ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold text-white" style="background:linear-gradient(135deg,#c8a97e,#a6874e);">${w.badge}</span>` : ''}
+      ${discount ? `<span class="absolute top-3 right-3 px-2 py-1 rounded-full text-xs font-bold text-white" style="background:#e74c3c;">-${discount}%</span>` : ''}
+      <div class="absolute inset-0 bg-navy/0 hover:bg-navy/20 transition-all flex items-center justify-center opacity-0 hover:opacity-100">
+        <span class="px-5 py-2.5 rounded-full text-xs font-semibold text-white" style="background:rgba(28,28,46,0.8);backdrop-filter:blur(10px);"><i class="fas fa-eye mr-1"></i> Quick View</span>
+      </div>
+    </div>
+    <div class="p-4">
+      <p class="text-xs font-semibold tracking-wide uppercase" style="color:#c8a97e;">${w.brand}</p>
+      <h3 class="font-display text-base font-bold mt-1 cursor-pointer hover:text-gold transition-colors" style="color:#1c1c2e;" onclick="openModal(${w.id})">${w.name}</h3>
+      <div class="flex items-center gap-1 mt-2">${'<i class="fas fa-star star text-xs"></i>'.repeat(w.rating)}${w.rating < 5 ? '<i class="far fa-star star text-xs"></i>' : ''}<span class="text-xs ml-1" style="color:#6b6b7b;">(${w.reviews})</span></div>
+      <div class="flex items-center justify-between mt-3">
+        <div class="flex items-baseline gap-2"><span class="font-display text-lg font-bold" style="color:#c8a97e;">$${w.price.toLocaleString()}</span>${w.oldPrice ? `<span class="text-xs line-through" style="color:#c8c8c8;">$${w.oldPrice.toLocaleString()}</span>` : ''}</div>
+        <div class="flex gap-1.5">
+          <button onclick="event.stopPropagation();toggleWishlistItem(${w.id})" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:${inWish ? '#c8a97e' : '#f5f0eb'};color:${inWish ? '#fff' : '#6b6b7b'};"><i class="${inWish ? 'fas' : 'far'} fa-heart text-xs"></i></button>
+          <button onclick="event.stopPropagation();addToCart(${w.id})" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:${inCart ? '#c8a97e' : '#f5f0eb'};color:${inCart ? '#fff' : '#6b6b7b'};"><i class="fas fa-shopping-bag text-xs"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderFeaturedGrid() { document.getElementById('featuredGrid').innerHTML = watches.slice(0,8).map(watchCard).join(''); }
+function renderNewArrivalsGrid() { document.getElementById('newArrivalsGrid').innerHTML = watches.slice(8,16).map(watchCard).join(''); }
+function renderShopGrid() { document.getElementById('shopGrid').innerHTML = watches.map(watchCard).join(''); document.getElementById('shopCount').textContent = watches.length; }
+function renderMenGrid() { document.getElementById('menGrid').innerHTML = watches.filter(w => w.category === 'men').map(watchCard).join(''); }
+function renderWomenGrid() { document.getElementById('womenGrid').innerHTML = watches.filter(w => w.category === 'women').map(watchCard).join(''); }
+
+function openModal(id) {
+  const w = watches.find(x => x.id === id);
+  if (!w) return;
+  currentModalWatch = w; modalQty = 1;
+  document.getElementById('modalImg').src = getImgById(w.img, 600, 600);
+  document.getElementById('modalBadge').textContent = w.badge || w.brand;
+  document.getElementById('modalBadge').style.background = w.badge ? 'linear-gradient(135deg,#c8a97e,#a6874e)' : 'rgba(28,28,46,0.7)';
+  document.getElementById('modalBrand').textContent = w.brand;
+  document.getElementById('modalName').textContent = w.name;
+  document.getElementById('modalPrice').textContent = '$' + w.price.toLocaleString();
+  document.getElementById('modalOldPrice').textContent = w.oldPrice ? '$' + w.oldPrice.toLocaleString() : '';
+  document.getElementById('modalDesc').textContent = w.desc;
+  document.getElementById('modalMovement').textContent = w.movement;
+  document.getElementById('modalSize').textContent = w.size;
+  document.getElementById('modalWater').textContent = w.water;
+  document.getElementById('modalMaterial').textContent = w.material;
+  document.getElementById('modalQty').textContent = '1';
+  document.getElementById('modalStars').innerHTML = '<i class="fas fa-star star text-xs"></i>'.repeat(w.rating) + (w.rating < 5 ? '<i class="far fa-star star text-xs"></i>' : '');
+  document.getElementById('modalReviews').textContent = `(${w.reviews} reviews)`;
+  updateModalWishBtn();
+  document.getElementById('watchModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { document.getElementById('watchModal').classList.remove('show'); document.body.style.overflow = ''; }
+function changeModalQty(d) { modalQty = Math.max(1, Math.min(10, modalQty + d)); document.getElementById('modalQty').textContent = modalQty; }
+function addFromModal() { if (!currentModalWatch) return; for (let i = 0; i < modalQty; i++) addToCart(currentModalWatch.id, true); showToast(`${currentModalWatch.name} added to cart!`, 'success'); closeModal(); }
+function toggleModalWish() { if (!currentModalWatch) return; toggleWishlistItem(currentModalWatch.id); updateModalWishBtn(); }
+function updateModalWishBtn() { if (!currentModalWatch) return; const inWish = wishlist.includes(currentModalWatch.id); document.getElementById('modalWishBtn').innerHTML = `<i class="${inWish ? 'fas' : 'far'} fa-heart"></i> ${inWish ? 'In Wishlist' : 'Add to Wishlist'}`; document.getElementById('modalWishBtn').style.background = inWish ? 'rgba(200,169,126,0.1)' : 'transparent'; document.getElementById('modalWishBtn').style.color = inWish ? '#c8a97e' : '#6b6b7b'; }
+
+function addToCart(id, silent) { const existing = cart.find(c => c.id === id); if (existing) { existing.qty++; } else { cart.push({ id, qty: 1 }); } updateCartCount(); if (!silent) showToast('Added to cart!', 'success'); renderCurrentGrid(); }
+function removeFromCart(id) { cart = cart.filter(c => c.id !== id); updateCartCount(); renderCart(); }
+function updateCartQty(id, d) { const item = cart.find(c => c.id === id); if (!item) return; item.qty = Math.max(1, item.qty + d); renderCart(); }
+function updateCartCount() { const count = cart.reduce((a, c) => a + c.qty, 0); const el = document.getElementById('cartCount'); const mobileEls = document.querySelectorAll('.cart-count-mobile'); if (count > 0) { el.style.display = 'flex'; el.textContent = count; } else { el.style.display = 'none'; } mobileEls.forEach(e => e.textContent = count); }
+function renderCart() {
+  const empty = document.getElementById('cartEmpty'); const content = document.getElementById('cartContent'); const items = document.getElementById('cartItems');
+  if (cart.length === 0) { empty.classList.remove('hidden'); content.classList.add('hidden'); return; }
+  empty.classList.add('hidden'); content.classList.remove('hidden');
+  let subtotal = 0;
+  items.innerHTML = cart.map(c => { const w = watches.find(x => x.id === c.id); if (!w) return ''; subtotal += w.price * c.qty;
+    return `<div class="flex gap-4 p-4 rounded-2xl" style="background:#fff;border:1px solid #e8e2da;">
+      <img src="${getImgById(w.img, 150, 150)}" alt="${w.name}" class="w-24 h-24 rounded-xl object-cover cursor-pointer" onclick="openModal(${w.id})">
+      <div class="flex-1"><p class="text-xs font-semibold uppercase" style="color:#c8a97e;">${w.brand}</p><h4 class="font-display font-bold text-sm mt-0.5" style="color:#1c1c2e;">${w.name}</h4><p class="font-display font-bold mt-1" style="color:#c8a97e;">$${w.price.toLocaleString()}</p>
+        <div class="flex items-center justify-between mt-2"><div class="flex items-center"><button class="qty-btn rounded-l-lg" style="width:28px;height:28px;font-size:12px;" onclick="updateCartQty(${w.id},-1)">-</button><div class="px-3 text-sm font-semibold" style="border-top:1px solid #e8e2da;border-bottom:1px solid #e8e2da;height:28px;display:flex;align-items:center;">${c.qty}</div><button class="qty-btn rounded-r-lg" style="width:28px;height:28px;font-size:12px;" onclick="updateCartQty(${w.id},1)">+</button></div>
+        <button onclick="removeFromCart(${w.id})" class="text-xs hover:text-red-500 transition-colors" style="color:#6b6b7b;"><i class="fas fa-trash-alt mr-1"></i>Remove</button></div></div></div>`;
+  }).join('');
+  const tax = Math.round(subtotal * 0.05);
+  document.getElementById('cartSubtotal').textContent = '$' + subtotal.toLocaleString();
+  document.getElementById('cartTax').textContent = '$' + tax.toLocaleString();
+  document.getElementById('cartTotal').textContent = '$' + (subtotal + tax).toLocaleString();
+}
+
+function toggleWishlistItem(id) { const idx = wishlist.indexOf(id); if (idx > -1) { wishlist.splice(idx, 1); showToast('Removed from wishlist', 'info'); } else { wishlist.push(id); showToast('Added to wishlist!', 'success'); } renderCurrentGrid(); }
+function toggleWishlist() { if (wishlist.length === 0) { showToast('Your wishlist is empty', 'info'); return; } showToast(`You have ${wishlist.length} item(s) in wishlist`, 'info'); }
+
+function toggleSearch() { const bar = document.getElementById('searchBar'); bar.classList.toggle('hidden'); if (!bar.classList.contains('hidden')) { document.getElementById('searchInput').focus(); } }
+function searchWatches(q) {
+  const results = document.getElementById('searchResults');
+  if (q.length < 2) { results.classList.add('hidden'); return; }
+  const found = watches.filter(w => w.name.toLowerCase().includes(q.toLowerCase()) || w.brand.toLowerCase().includes(q.toLowerCase()) || w.type.toLowerCase().includes(q.toLowerCase()));
+  if (found.length === 0) { results.innerHTML = '<p class="text-sm py-2" style="color:#6b6b7b;">No watches found</p>'; }
+  else { results.innerHTML = found.slice(0,5).map(w => `<div class="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-gray-50 transition-all" onclick="openModal(${w.id});toggleSearch();"><img src="${getImgById(w.img,60,60)}" class="w-12 h-12 rounded-lg object-cover" alt="${w.name}"><div class="flex-1"><p class="text-xs font-semibold uppercase" style="color:#c8a97e;">${w.brand}</p><p class="text-sm font-semibold" style="color:#1c1c2e;">${w.name}</p></div><span class="font-display font-bold text-sm" style="color:#c8a97e;">$${w.price.toLocaleString()}</span></div>`).join(''); }
+  results.classList.remove('hidden');
+}
+function filterWatches() { showToast('Filters applied', 'info'); }
+function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('mobileOverlay').classList.toggle('show'); }
+function showToast(msg, type) { const toast = document.getElementById('toast'); toast.className = `toast toast-${type || 'info'} show`; toast.querySelector('i').className = type === 'success' ? 'fas fa-check-circle mr-2' : 'fas fa-info-circle mr-2'; document.getElementById('toastMsg').textContent = msg; setTimeout(() => toast.classList.remove('show'), 3000); }
+function renderCurrentGrid() { const active = document.querySelector('.page.active'); if (!active) return; const id = active.id; if (id === 'page-home') { renderFeaturedGrid(); renderNewArrivalsGrid(); } if (id === 'page-shop') renderShopGrid(); if (id === 'page-men') renderMenGrid(); if (id === 'page-women') renderWomenGrid(); }
+
+function startCountdown() { let total = 7*86400+14*3600+32*60+45; function tick() { if (total <= 0) return; total--; document.getElementById('days').textContent = String(Math.floor(total/86400)).padStart(2,'0'); document.getElementById('hours').textContent = String(Math.floor((total%86400)/3600)).padStart(2,'0'); document.getElementById('minutes').textContent = String(Math.floor((total%3600)/60)).padStart(2,'0'); document.getElementById('seconds').textContent = String(total%60).padStart(2,'0'); } setInterval(tick, 1000); }
+
+window.addEventListener('scroll', () => { const nav = document.getElementById('navbar'); nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.08)' : 'none'; });
+document.getElementById('watchModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); const sb = document.getElementById('searchBar'); if (!sb.classList.contains('hidden')) toggleSearch(); } });
+
+renderFeaturedGrid();
+renderNewArrivalsGrid();
+startCountdown();
+</script>
+</body>
+</html>
